@@ -1,0 +1,14 @@
+{
+  "title": "数字人，一次讲明白",
+  "series": "AI 入门课",
+  "duration": 81.76,
+  "fps": 25,
+  "video": "media/presenter.mp4",
+  "audio": "media/voice.wav",
+  "accent": "#6BE5E0",
+  "gold": "#EBCB86",
+  "presenterPosition": "50% 50%",
+  "scenes": [],
+  "sampleStart": 0,
+  "sampleDuration": 17
+}

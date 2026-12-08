@@ -1,0 +1,6 @@
+node_modules/
+out/
+.venv/
+public/media/presenter*
+public/media/voice*
+transcript.raw.json

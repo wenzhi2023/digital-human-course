@@ -1,0 +1,87 @@
+# 数字人课程成片 Skill
+
+把已有的**数字人口播视频、文案和配音**，制作成带同步字幕、人物小窗和讲解动画的课程视频。
+
+本项目包含 Agent Skill、可复用 Remotion 工程、动画组件和本地处理脚本。由智能体负责分镜与制作，使用者无需写代码。它不是数字人生成器，也不是双击即自动成片的软件。
+
+## 快速安装
+
+### Codex 及支持 Agent Skills 的工具
+
+在项目目录运行（Skills CLI 需要 Node.js 22.20+）：
+
+```bash
+npx skills add wenzhi2023/digital-human-course
+```
+
+按提示选择技能和目标智能体。只安装到 Codex：
+
+```bash
+npx skills add wenzhi2023/digital-human-course --skill digital-human-course -a codex
+```
+
+也可以直接把仓库链接发给智能体：
+
+> 请从 https://github.com/wenzhi2023/digital-human-course 安装 digital-human-course 技能。安装完整的 scripts、references 和 assets，不要只复制 SKILL.md。
+
+不使用安装工具时，将仓库克隆到项目的技能目录（目标目录应尚不存在）：
+
+```bash
+git clone https://github.com/wenzhi2023/digital-human-course.git .agents/skills/digital-human-course
+```
+
+### WorkBuddy
+
+从 [Releases](https://github.com/wenzhi2023/digital-human-course/releases/latest) 下载 **digital-human-course.zip**，在“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”导入。此 ZIP 的根目录直接包含 SKILL.md。
+
+WorkBuddy 导入步骤依据[官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)整理；尚未在 WorkBuddy 客户端实际验证。不保证其能直接识别 Skills CLI 的安装目标。
+
+## 开始制作
+
+准备一个素材文件夹：
+
+```text
+我的课程/
+├── 口播视频.mp4
+├── 口播文案.txt
+└── 配音.wav          # 可选；缺省使用视频音轨
+```
+
+然后告诉智能体：
+
+> 使用 digital-human-course 技能，把“我的课程”文件夹制作成课程视频。先检查素材和环境，再根据内容设计分镜，先给我15–20秒样片；确认风格后，输出完整MP4、字幕和可编辑工程。
+
+后续同系列可以说“沿用上次风格”。文案需要对应实际声音，人物口型需已匹配；请提供原始人物视频，不要把已有分屏和字幕的参考成片当作人物小窗素材。
+
+## 标准流程
+
+素材检查 → 本地转写与原文校正 → 内容分镜 → 风格样片 → 完整合成 → 画面与音画检查 → 交付。
+
+默认输出1920×1080横屏、25fps，深蓝背景、青色线条与金色强调。包括全屏人物、竖框与圆形小窗、步骤卡片、应用场景、双栏对比和检查清单。不同话题仍需智能体设计对应图形；竖屏需要重新排版。
+
+## 环境与交付
+
+- 环境：Node.js 22.20+、Python 3.10+、FFmpeg / ffprobe，以及 Remotion 渲染浏览器。智能体负责检查和协助安装缺少的依赖。
+- 字幕：默认通过 faster-whisper 本地转写；首次需下载模型。本包脚本不上传声音与视频。
+- 交付：MP4、样片、SRT、分镜、可编辑工程和检查记录。
+- 验证：已在 macOS / Codex 执行环境验证成片与独立工程的素材替换；WorkBuddy、Windows 尚未端到端实测。
+
+## 文件说明
+
+| 文件 / 目录 | 用途 |
+|---|---|
+| [SKILL.md](SKILL.md) | 智能体制作指令 |
+| [使用说明](使用说明.md) | 面向使用者的完整说明 |
+| scripts/ | 素材检查、创建工程、转写、校正和验证 |
+| assets/template/ | Remotion 工程与动画组件 |
+| [运行说明](references/runtime.md) | 环境、命令和故障处理 |
+| [分镜约定](references/storyboard.md) | 组件、布局和时间线格式 |
+| [验证记录](验证记录.json) | 已验证范围与限制 |
+
+## 许可
+
+本项目新增源码采用 [MIT](LICENSE)。Remotion 使用自定义许可，其他依赖与模型遵守各自条款；本项目的 MIT 不替代第三方许可。见[依赖与许可](references/third-party.md)。
+
+仓库不包含用户人物视频、声音、参考博主视频、模型权重或 node_modules。
+
+安装工具：[Skills CLI](https://github.com/vercel-labs/skills)。

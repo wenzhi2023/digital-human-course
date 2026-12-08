@@ -1,0 +1,39 @@
+{
+  "name": "digital-human-studio",
+  "version": "1.0.0",
+  "description": "Reusable digital human course renderer",
+  "repository": {},
+  "license": "MIT",
+  "engines": {
+    "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/captions": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "9.39.5",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio --no-open",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "check": "tsc --noEmit",
+    "sample": "remotion render src/index.ts StyleSample out/sample.mp4",
+    "render": "remotion render src/index.ts DigitalHumanCourse out/final.mp4"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

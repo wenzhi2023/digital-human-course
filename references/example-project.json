@@ -1,0 +1,257 @@
+{
+  "title": "数字人，一次讲明白",
+  "series": "AI 入门课",
+  "duration": 81.76,
+  "fps": 25,
+  "video": "media/presenter.mp4",
+  "audio": "media/voice.wav",
+  "accent": "#6BE5E0",
+  "gold": "#EBCB86",
+  "presenterPosition": "50% 50%",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.5,
+      "layout": "hero",
+      "kind": "hook",
+      "chapter": "认识数字人",
+      "title": "你刷到的他，\n一定是真人吗？",
+      "subtitle": "从一段口播，认识数字人"
+    },
+    {
+      "id": "abilities",
+      "start": 3.5,
+      "end": 9.6,
+      "layout": "split",
+      "kind": "avatar",
+      "chapter": "01 / 看起来像真人",
+      "title": "会说话，也会表达",
+      "subtitle": "长相 · 声音 · 表情",
+      "items": [
+        {
+          "title": "说话",
+          "icon": "mic",
+          "at": 2.5
+        },
+        {
+          "title": "表情",
+          "icon": "face",
+          "at": 3.5
+        },
+        {
+          "title": "视频 / 直播",
+          "icon": "video",
+          "at": 4.4
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "start": 9.6,
+      "end": 15.2,
+      "layout": "hero",
+      "kind": "hook",
+      "chapter": "一个问题",
+      "title": "到底什么是\n数字人？",
+      "subtitle": "今天，用大白话讲明白"
+    },
+    {
+      "id": "definition",
+      "start": 15.2,
+      "end": 23.7,
+      "layout": "split",
+      "kind": "definition",
+      "chapter": "02 / 一句话定义",
+      "title": "AI 生成的虚拟真人形象",
+      "subtitle": "让形象、声音和神态成为数字化表达",
+      "items": [
+        {
+          "title": "长相",
+          "icon": "face",
+          "at": 6.2
+        },
+        {
+          "title": "声音",
+          "icon": "mic",
+          "at": 7.1
+        },
+        {
+          "title": "神态",
+          "icon": "spark",
+          "at": 7.6
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "start": 23.7,
+      "end": 32.2,
+      "layout": "split",
+      "kind": "steps",
+      "chapter": "03 / 怎样工作",
+      "title": "从文字，到口播视频",
+      "subtitle": "把重复拍摄，变成可复用的流程",
+      "items": [
+        {
+          "title": "文字脚本",
+          "detail": "输入想讲的内容",
+          "icon": "text",
+          "at": 0.2
+        },
+        {
+          "title": "数字人生成",
+          "detail": "形象 + 声音 + 口型",
+          "icon": "person",
+          "at": 1.8
+        },
+        {
+          "title": "口播视频",
+          "detail": "输出讲解画面",
+          "icon": "video",
+          "at": 2.8
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "start": 32.2,
+      "end": 42.3,
+      "layout": "split",
+      "kind": "uses",
+      "chapter": "04 / 应用场景",
+      "title": "一个形象，多种表达",
+      "subtitle": "从内容创作，到企业服务",
+      "items": [
+        {
+          "title": "短视频口播",
+          "detail": "内容创作",
+          "icon": "video",
+          "at": 2.1
+        },
+        {
+          "title": "知识科普",
+          "detail": "知识讲解",
+          "icon": "book",
+          "at": 3.6
+        },
+        {
+          "title": "企业播报",
+          "detail": "信息传达",
+          "icon": "building",
+          "at": 5.1
+        },
+        {
+          "title": "直播带货",
+          "detail": "产品介绍",
+          "icon": "bag",
+          "at": 6.3
+        },
+        {
+          "title": "客服讲解",
+          "detail": "答疑服务",
+          "icon": "chat",
+          "at": 7.5
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "start": 42.3,
+      "end": 51.7,
+      "layout": "split",
+      "kind": "compare",
+      "chapter": "05 / 工作方式的变化",
+      "title": "减少重复拍摄的环节",
+      "subtitle": "传统拍摄与数字人工作流",
+      "items": [
+        {
+          "title": "传统拍摄",
+          "detail": "写稿 → 拍摄 → 剪辑",
+          "icon": "camera",
+          "at": 0.2
+        },
+        {
+          "title": "数字人",
+          "detail": "文案 → 生成 → 合成",
+          "icon": "spark",
+          "at": 5.1
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "start": 51.7,
+      "end": 65.1,
+      "layout": "wide",
+      "kind": "limits",
+      "chapter": "06 / 适用的边界",
+      "title": "数字人，也有擅长和局限",
+      "subtitle": "按内容需要，选择表达方式",
+      "items": [
+        {
+          "title": "标准化内容",
+          "detail": "知识分享 / 资讯播报",
+          "icon": "book",
+          "at": 3.6
+        },
+        {
+          "title": "强情感表达",
+          "detail": "真人出镜更有感染力",
+          "icon": "heart",
+          "at": 7.8
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "start": 65.1,
+      "end": 72.1,
+      "layout": "split",
+      "kind": "check",
+      "chapter": "07 / 选择工具",
+      "title": "自然流畅，比功能堆叠更重要",
+      "subtitle": "选模型时，留意这些细节",
+      "items": [
+        {
+          "title": "声音自然",
+          "detail": "语气、停顿是否舒服",
+          "icon": "mic",
+          "at": 1.7
+        },
+        {
+          "title": "表情自然",
+          "detail": "神态是否僵硬",
+          "icon": "face",
+          "at": 2.8
+        },
+        {
+          "title": "整体流畅",
+          "detail": "人物表现是否协调",
+          "icon": "check",
+          "at": 4.6
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "start": 72.1,
+      "end": 76.1,
+      "layout": "split",
+      "kind": "core",
+      "chapter": "记住这一点",
+      "title": "AI 是放大器\n内容才是核心",
+      "subtitle": "让工具服务于你真正想讲的内容"
+    },
+    {
+      "id": "outro",
+      "start": 76.1,
+      "end": 81.76,
+      "layout": "hero",
+      "kind": "outro",
+      "chapter": "聊聊你的选择",
+      "title": "你会用数字人\n做短视频吗？",
+      "subtitle": "评论区，聊聊你的看法"
+    }
+  ]
+}
