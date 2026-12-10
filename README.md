@@ -30,6 +30,8 @@ npx skills add wenzhi2023/digital-human-course --skill digital-human-course -a c
 git clone https://github.com/wenzhi2023/digital-human-course.git .agents/skills/digital-human-course
 ```
 
+已通过 Skills CLI 安装的用户可运行 `npx skills update digital-human-course` 获取更新。
+
 ### WorkBuddy
 
 从 [Releases](https://github.com/wenzhi2023/digital-human-course/releases/latest) 下载 **digital-human-course.zip**，在“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”导入。此 ZIP 的根目录直接包含 SKILL.md。
@@ -57,7 +59,35 @@ WorkBuddy 导入步骤依据[官方说明](https://www.codebuddy.cn/docs/workbud
 
 素材检查 → 本地转写与原文校正 → 内容分镜 → 风格样片 → 完整合成 → 画面与音画检查 → 交付。
 
-默认输出1920×1080横屏、25fps，深蓝背景、青色线条与金色强调。包括全屏人物、竖框与圆形小窗、步骤卡片、应用场景、双栏对比和检查清单。不同话题仍需智能体设计对应图形；竖屏需要重新排版。
+默认输出1920×1080横屏、25fps。
+
+## 六套内置风格
+
+| 风格 | 特点 |
+|---|---|
+| 深蓝科技 `tech` | 网格、轨道、青色线条、轻上移 |
+| 白色极简 `minimal` | 白底留白、小圆角、蓝色重点、淡入 |
+| 黑金商务 `business` | 细金框、方角、衬线标题、慢淡入 |
+| 暖色课堂 `warm` | 米白横线纸、胶带卡片、轻倾斜入场 |
+| 手绘白板 `whiteboard` | 点阵底、虚线、绘制箭头、水平揭示 |
+| 活力扁平 `vivid` | 紫黄粉色块、厚描边、硬阴影、弹性入场 |
+
+![六套风格预览](docs/styles-overview.jpg)
+
+## 四种画面布局
+
+1. `hero`：人物大画面＋标题，用于开场与总结。
+2. `split`：左侧讲解动画＋右侧人物竖框，用于主要讲解。
+3. **`focus`：动画主画面＋圆形人物小窗，同样用于主要讲解。**
+4. `wide`：宽图表＋较小圆形人物窗，用于复杂信息展示。
+
+![四种布局预览](docs/layouts-overview.jpg)
+
+六套风格都能组合四种布局。`split` 和 `focus` 可在主要讲解中交替。用户只需说：
+
+> 用暖色课堂风制作这节课，主要讲解在人物竖框和圆形小窗之间切换。
+
+智能体根据指令设置工程的 `style`，并为每段选择 `layout`。[详细风格与布局说明](references/styles.md)。新版模板含 `StylePreview`（单套16秒）和 `AllStylesPreview`（六套共96秒）匿名人物占位预览，不需要提供人物素材。不同话题仍需智能体设计对应图形；竖屏需重新排版。
 
 ## 环境与交付
 

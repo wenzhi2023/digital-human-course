@@ -4,7 +4,7 @@
 
 ## 工程字段
 
-`title`：作品名；`series`：页眉栏目名；`duration`：秒；`fps`：默认25；`video`、`audio`：相对 public 的媒体路径；`accent`、`gold`：主题色；`sampleStart`、`sampleDuration`：秒，样片不得越界；`scenes`：连续覆盖全配音的镜头数组。
+`title`：作品名；`series`：页眉栏目名；`duration`：秒；`fps`：默认25；`video`、`audio`：相对 public 的媒体路径；`style`：六套风格 ID，见 [风格与布局](styles.md)；旧配置的 `accent`、`gold` 仅在没有 style 时兼容；`sampleStart`、`sampleDuration`：秒，样片不得越界；`scenes`：连续覆盖全配音的镜头数组。
 
 模板布局为横屏1080p。`presenterPosition` 默认居中，非居中人物须实际修改媒体裁切并看帧验证，不能只改文字配置后声称已适配。
 
@@ -34,7 +34,8 @@
 
 - `hero`：人物大画面，左侧标题。用于开场、提问、总结和结尾。每行标题约9个汉字以内。
 - `split`：左侧讲解图形，右侧人物竖框。标准课程主体布局。
-- `wide`：讲解内容主导，右下圆形人物窗。适合双栏比较或较宽的图。
+- `focus`：动画主画面＋320px圆形人物小窗，专门用于主要讲解。与 split 同等作为常规讲解布局，可搭配步骤、清单、应用卡片等。
+- `wide`：宽图表主导＋250px圆形人物窗，保留给复杂信息展示。所有布局的讲解内容与人物窗分别预留空间。
 
 ## 已实现组件
 
@@ -43,12 +44,12 @@
 | hook / outro | 人物大画面、标题与副标题 | hero |
 | avatar | 全息人物示意＋底部能力标签 | split；仅适合人物相关概念 |
 | definition | 全息人物＋三项形象特征 | split；非人物概念请扩展或换组件 |
-| steps | 最多3步，卡片和箭头逐项出现 | split |
-| uses | 最多5项应用卡片，三上两下 | split |
-| compare | 双栏工作流卡片 | split |
+| steps | 1–3步，卡片和箭头逐项出现 | split / focus |
+| uses | 最多5项应用卡片，三上两下 | split / focus |
+| compare | 恰好2项双栏卡片 | split / focus |
 | limits | 两类适用场景卡片 | wide |
-| check | 三条检查项 | split |
-| core | 两行核心结论 | split |
+| check | 三条检查项 | split / focus |
+| core | 两行核心结论 | split / focus |
 
 支持图标：mic、face、video、text、person、book、building、bag、chat、heart、camera、check、spark。图标均为本包自绘线条 SVG。
 

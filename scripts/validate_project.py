@@ -7,6 +7,8 @@ from doctor import probe
 def validate(root):
     root=Path(root).resolve();p=json.loads((root/'src/project.json').read_text(encoding='utf-8'));captions=json.loads((root/'src/captions.json').read_text(encoding='utf-8'));errors=[];warnings=[]
     duration=p['duration'];fps=p['fps'];scenes=p['scenes']
+    styles=json.loads((root/'src/styles.json').read_text(encoding='utf-8'))
+    if p.get('style','tech') not in styles:errors.append('未知风格：'+str(p.get('style')))
     if not (math.isfinite(duration) and duration>0 and fps in [24,25,30,50,60]):errors.append('时长或帧率不合法')
     if not scenes:errors.append('分镜为空：必须根据这次文案设计，不能直接渲染模板')
     kinds={'hook','avatar','definition','steps','uses','compare','limits','check','core','outro'}
@@ -14,12 +16,13 @@ def validate(root):
     for s in scenes:
         if s['id'] in ids:errors.append('分镜 id 重复：'+s['id'])
         ids.add(s['id'])
-        if s['kind'] not in kinds or s['layout'] not in ['hero','split','wide']:errors.append('不支持的组件：'+s['id'])
+        if s['kind'] not in kinds or s['layout'] not in ['hero','split','focus','wide']:errors.append('不支持的组件：'+s['id'])
         if abs(s['start']-last)>1/fps/2:errors.append('分镜有间隙或重叠：'+s['id'])
         if s['end']<=s['start']:errors.append('分镜时长不为正：'+s['id'])
         last=s['end']
-        if s['kind'] in ['steps','compare','limits'] and len(s.get('items',[]))>3:errors.append('该组件最多适合3项，请拆分镜头：'+s['id'])
-        if s['kind']=='uses' and len(s.get('items',[]))>5:errors.append('应用场景最多5项，请拆分镜头')
+        if s['kind'] in ['compare','limits'] and len(s.get('items',[]))!=2:errors.append('双栏组件需要恰好2项：'+s['id'])
+        if s['kind']=='steps' and not 1<=len(s.get('items',[]))<=3:errors.append('该组件最多适合3项，请拆分镜头：'+s['id'])
+        if s['kind']=='uses' and not 1<=len(s.get('items',[]))<=5:errors.append('应用场景最多5项，请拆分镜头')
         for item in s.get('items',[]):
             at=item.get('at',0)
             if not 0<=at<s['end']-s['start']:errors.append('元素入场时间超出镜头：'+s['id'])
@@ -42,7 +45,7 @@ def validate(root):
         if not any(s['codec_type']==('video' if key=='video' else 'audio') for s in meta['streams']):errors.append(key+' 缺少所需轨道')
     start=p.get('sampleStart',15.2);length=p.get('sampleDuration',17)
     if not (start>=0 and length>0 and start+length<=duration+.001):errors.append('样片范围越界')
-    report={'passed':not errors,'errors':errors,'warnings':sorted(set(warnings)),'duration':duration,'scenes':len(scenes),'captions':len(captions),'note':'结构检查不能代替视觉和试听检查'}
+    report={'passed':not errors,'errors':errors,'warnings':sorted(set(warnings)),'duration':duration,'scenes':len(scenes),'captions':len(captions),'style':p.get('style','tech'),'layouts':sorted({s['layout'] for s in scenes}),'note':'结构检查不能代替视觉和试听检查'}
     (root/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     def stamp(ms):
         ms=round(ms);return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'

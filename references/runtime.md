@@ -45,6 +45,8 @@ npx remotion studio --no-open
 
 打开命令输出的实际预览 URL。校验未通过，不渲染。空 `scenes` 是待设计状态，不是可用成片。
 
+创建时可加 `--style tech|minimal|business|warm|whiteboard|vivid`，默认为 tech。主要讲解的分镜可选择 split 或 focus；后者为动画主画面＋圆形人物小窗。
+
 ## 样片与全片
 
 ```bash
