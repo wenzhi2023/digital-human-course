@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "testedEnvironment": "macOS / Codex execution tools",
   "portability": {
     "cleanNpmInstall": "passed in independent temp project",
@@ -52,5 +52,11 @@
     "typescript": "passed",
     "visualPreview": "96-second 1080p/25fps anonymous gallery rendered and decoded; 24 stable frames inspected (6 styles × 4 layouts)",
     "realMediaRegression": "4-second real presenter + source audio, vivid theme, four layouts: rendered and decoded; focus frame inspected"
+  },
+  "styleSelection": {
+    "rule": "Explicit selection for each new video; no automatic/history default",
+    "missingStyleArgument": "rejected before output creation",
+    "invalidAutomaticStyle": "rejected",
+    "explicitStyleProjectCreation": "passed: whiteboard"
   }
 }

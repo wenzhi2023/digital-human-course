@@ -14,7 +14,7 @@
 
 ```bash
 python "<技能目录>/scripts/doctor.py" "<素材目录>"
-python "<技能目录>/scripts/create_project.py" --video "<口播视频>" --audio "<最终配音>" --script "<文案.txt>" --out "<新的工程目录>" --title "<课程名称>"
+python "<技能目录>/scripts/create_project.py" --video "<口播视频>" --audio "<最终配音>" --script "<文案.txt>" --out "<新的工程目录>" --title "<课程名称>" --style "<本次用户选择的风格ID>"
 ```
 
 无独立配音时省略 `--audio`，从视频提取音轨。脚本拒绝覆盖已有工程。时长一致不等于内容一致，仍要核验声音与口型。
@@ -45,7 +45,7 @@ npx remotion studio --no-open
 
 打开命令输出的实际预览 URL。校验未通过，不渲染。空 `scenes` 是待设计状态，不是可用成片。
 
-创建时可加 `--style tech|minimal|business|warm|whiteboard|vivid`，默认为 tech。主要讲解的分镜可选择 split 或 focus；后者为动画主画面＋圆形人物小窗。
+创建时必须显式传入 `--style tech|minimal|business|warm|whiteboard|vivid`，参数只能来自本次用户明确选择；没有默认值。主要讲解的分镜可选择 split 或 focus；后者为动画主画面＋圆形人物小窗。
 
 ## 样片与全片
 

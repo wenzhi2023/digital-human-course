@@ -8,7 +8,7 @@ def duration(path):
 def main():
     root=Path(__file__).resolve().parent.parent
     styles=json.loads((root/'assets/template/src/styles.json').read_text(encoding='utf-8'))
-    p=argparse.ArgumentParser();p.add_argument('--video',required=True);p.add_argument('--audio');p.add_argument('--script',required=True);p.add_argument('--out',required=True);p.add_argument('--title',default='数字人课程');p.add_argument('--style',choices=styles,default='tech');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--video',required=True);p.add_argument('--audio');p.add_argument('--script',required=True);p.add_argument('--out',required=True);p.add_argument('--title',default='数字人课程');p.add_argument('--style',choices=styles,required=True,help='必填：本次用户明确选择的风格，不自动默认或沿用');a=p.parse_args()
     root=Path(__file__).resolve().parent.parent;out=Path(a.out).resolve();video=Path(a.video).resolve();script=Path(a.script).resolve();audio=Path(a.audio).resolve() if a.audio else None
     if out.exists():raise SystemExit('输出目录已存在，请使用新目录，避免覆盖现有工程。')
     for f in [video,script]+([audio] if audio else []):
