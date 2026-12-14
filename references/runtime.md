@@ -14,7 +14,7 @@
 
 ```bash
 python "<技能目录>/scripts/doctor.py" "<素材目录>"
-python "<技能目录>/scripts/create_project.py" --video "<口播视频>" --audio "<最终配音>" --script "<文案.txt>" --out "<新的工程目录>" --title "<课程名称>" --style "<本次用户选择的风格ID>"
+python "<技能目录>/scripts/create_project.py" --video "<口播视频>" --audio "<最终配音>" --script "<文案.txt>" --out "<新的工程目录>" --title "<课程名称>" --style "<本次用户选择的风格ID>" --layout "<本次布局ID>" --switching "<fixed或adaptive>"
 ```
 
 无独立配音时省略 `--audio`，从视频提取音轨。脚本拒绝覆盖已有工程。时长一致不等于内容一致，仍要核验声音与口型。

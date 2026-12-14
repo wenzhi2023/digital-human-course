@@ -62,8 +62,8 @@ python scripts/create_project.py --video "人物.mp4" --audio "配音.wav" --scr
 
 新版模板不需要用户素材就能预览匿名人物占位：
 
-- `StylePreview`：16秒，依次展示四种布局；用 props 的 style 指定风格。
-- `AllStylesPreview`：96秒，依次展示六套风格，每套16秒。
+- `StylePreview`：24秒，依次展示六种具体布局；用 props 的 style 指定风格。
+- `AllStylesPreview`：144秒，依次展示六套风格，每套24秒。
 
 ```bash
 npx remotion studio --no-open

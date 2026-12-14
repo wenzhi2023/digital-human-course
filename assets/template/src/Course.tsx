@@ -19,9 +19,9 @@ const DemoPerson=()=>{
 
 const Presenter=({config,sceneIndex,demo}:{config:Project;sceneIndex:number;demo:boolean})=>{
   const C=useTheme();const f=useCurrentFrame();const {fps}=useVideoConfig();const scene=config.scenes[sceneIndex];
-  const a=layoutGeometry(config.scenes[Math.max(0,sceneIndex-1)].layout).presenter,b=layoutGeometry(scene.layout).presenter;
+  const a=layoutGeometry(config.scenes[Math.max(0,sceneIndex-1)].layout,config.scenes[Math.max(0,sceneIndex-1)].geometry).presenter,b=layoutGeometry(scene.layout,scene.geometry).presenter;
   const mix=(key:keyof typeof a)=>interpolate(f,[scene.start*fps,scene.start*fps+13],[a[key],b[key]],ease);
-  const circle=scene.layout==='focus'||scene.layout==='wide';
+  const circle=['focus','focus-left','wide','custom'].includes(scene.layout);
   return <div style={{position:'absolute',left:mix('left'),top:mix('top'),width:mix('width'),height:mix('height'),borderRadius:circle?mix('radius'):scene.layout==='hero'?mix('radius'):C.radius,overflow:'hidden',boxShadow:scene.layout==='hero'?'none':`0 0 0 ${C.borderWidth}px ${C.line},${C.shadow==='none'?'0 0 0 transparent':C.shadow}`}}>
     {demo?<DemoPerson/>:<Video name="数字人口播（静音，配音另轨）" src={staticFile(config.video)} muted objectFit="cover" premountFor={fps} style={{width:'100%',height:'100%',objectPosition:config.presenterPosition}}/>}
     {!demo&&scene.layout!=='hero'&&<div style={{position:'absolute',bottom:0,left:0,right:0,height:110,background:'linear-gradient(transparent,#06131DCC)'}}/>}
@@ -42,7 +42,7 @@ const Subtitles=({captions}:{captions:Caption[]})=>{
 };
 
 export const SceneLayer=({scene}:{scene:Scene})=>{
-  const C=useTheme();const f=useCurrentFrame();const {fps}=useVideoConfig();const geometry=layoutGeometry(scene.layout);
+  const C=useTheme();const f=useCurrentFrame();const {fps}=useVideoConfig();const geometry=layoutGeometry(scene.layout,scene.geometry);
   if(scene.layout==='hero')return <AbsoluteFill>
     <div style={{position:'absolute',inset:0,background:`linear-gradient(90deg,${C.ink}F5 0%,${C.ink}E8 30%,${C.ink}55 53%,transparent 75%),linear-gradient(0deg,${C.ink}CC,transparent 36%)`}}/>
     <Reveal at={.25} style={{position:'absolute',left:112,top:310,width:780}}><div style={{fontSize:25,color:C.gold,letterSpacing:5,marginBottom:35}}>{scene.chapter}</div><div style={{fontSize:92,lineHeight:1.35,fontWeight:C.weight,fontFamily:C.headingFont,whiteSpace:'pre-line',letterSpacing:-2}}>{scene.title.split('\n').map((v,i)=><React.Fragment key={`${v}-${i}`}><span style={{color:i?C.gold:C.text}}>{v}</span>{i<scene.title.split('\n').length-1&&<br/>}</React.Fragment>)}</div><div style={{height:C.id==='whiteboard'?7:4,width:interpolate(f,[.3*fps,1*fps],[0,110],ease),background:C.cyan,marginTop:36}}/><div style={{fontSize:30,color:C.muted,marginTop:30}}>{scene.subtitle}</div></Reveal>

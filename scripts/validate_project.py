@@ -12,11 +12,13 @@ def validate(root):
     if not (math.isfinite(duration) and duration>0 and fps in [24,25,30,50,60]):errors.append('时长或帧率不合法')
     if not scenes:errors.append('分镜为空：必须根据这次文案设计，不能直接渲染模板')
     kinds={'hook','avatar','definition','steps','uses','compare','limits','check','core','outro'}
+    from layout_policy import validate_plan
+    errors.extend(validate_plan(p))
     ids=set();last=0
     for s in scenes:
         if s['id'] in ids:errors.append('分镜 id 重复：'+s['id'])
         ids.add(s['id'])
-        if s['kind'] not in kinds or s['layout'] not in ['hero','split','focus','wide']:errors.append('不支持的组件：'+s['id'])
+        if s['kind'] not in kinds or s['layout'] not in ['hero','split','split-left','focus','focus-left','wide','custom']:errors.append('不支持的组件：'+s['id'])
         if abs(s['start']-last)>1/fps/2:errors.append('分镜有间隙或重叠：'+s['id'])
         if s['end']<=s['start']:errors.append('分镜时长不为正：'+s['id'])
         last=s['end']
