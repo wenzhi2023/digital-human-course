@@ -14,6 +14,8 @@ def validate(root):
     kinds={'hook','avatar','definition','steps','uses','compare','limits','check','core','outro'}
     from layout_policy import validate_plan
     errors.extend(validate_plan(p))
+    catalog=json.loads((root/'src/component-catalog.json').read_text(encoding='utf-8'))
+    kinds.update(catalog)
     ids=set();last=0
     for s in scenes:
         if s['id'] in ids:errors.append('分镜 id 重复：'+s['id'])
@@ -25,7 +27,17 @@ def validate(root):
         if s['kind'] in ['compare','limits'] and len(s.get('items',[]))!=2:errors.append('双栏组件需要恰好2项：'+s['id'])
         if s['kind']=='steps' and not 1<=len(s.get('items',[]))<=3:errors.append('该组件最多适合3项，请拆分镜头：'+s['id'])
         if s['kind']=='uses' and not 1<=len(s.get('items',[]))<=5:errors.append('应用场景最多5项，请拆分镜头')
+        if s['kind'] in catalog and (len(s['title'])>22 or '\n' in s['title']):errors.append('图形组件标题过长，请缩短或拆镜头')
+        if s['kind'] in catalog and not 1<=len(s.get('items',[]))<=catalog[s['kind']]['maxItems']:errors.append('扩展组件项目数量越界：'+s['id'])
+        if s['kind']=='slider' and (not s.get('items') or not isinstance(s['items'][0].get('value'),(int,float)) or not 0<=s['items'][0]['value']<=100):errors.append('区间定位首项需提供0到100的数值')
+        if s['kind']=='quote' and s.get('items') and len(s['items'][0]['title'])>48:errors.append('引用过长，请拆分镜头')
+        numeric={'bar-chart','line-chart','donut','number','progress','gauge','battery','balance','ranking'}
         for item in s.get('items',[]):
+            if s['kind'] in numeric and 'value' not in item:errors.append('数据组件需要明确数值，不能编造：'+s['id'])
+            if 'value' in item and isinstance(item['value'],(int,float)):
+                if s['kind'] in {'bar-chart','line-chart','donut','progress','gauge','battery'} and item['value']<0:errors.append('此组件不支持负数')
+                if s['kind'] in {'progress','gauge','battery'} and item['value']>100:errors.append('百分比必须在0到100之间')
+            if 'value' in item and (not isinstance(item['value'],(int,float)) or not math.isfinite(item['value'])):errors.append('数值必须为有限数字')
             at=item.get('at',0)
             if not 0<=at<s['end']-s['start']:errors.append('元素入场时间超出镜头：'+s['id'])
             if len(item.get('title',''))>9:warnings.append('卡片标题较长，请看帧检查：'+s['id'])

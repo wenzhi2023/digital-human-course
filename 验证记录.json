@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.4.0",
   "testedEnvironment": "macOS / Codex execution tools",
   "portability": {
     "cleanNpmInstall": "passed in independent temp project",
@@ -58,5 +58,15 @@
     "missingStyleArgument": "rejected before output creation",
     "invalidAutomaticStyle": "rejected",
     "explicitStyleProjectCreation": "passed: whiteboard"
+  },
+  "componentExpansion": {
+    "newKinds": 30,
+    "totalSceneKinds": 40,
+    "typescript": "passed",
+    "initialThemeCompatibility": "180 frames rendered: 30 kinds across 6 themes; secondary themes used focus-left",
+    "denseStage": "30 maximum-item frames rendered in tech/focus after tighter headings and expanded stage",
+    "dataValidation": "missing values and percentage overflow rejected",
+    "limits": "Synthetic waveform and conceptual diagrams are not measurements; arbitrary long real content still requires shot-specific review",
+    "showcase": "18-second final compact-stage showcase rendered at 960x540/25fps and fully decoded; sampled frame inspected"
   }
 }

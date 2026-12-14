@@ -1,3 +1,5 @@
+import {ExtendedVisuals} from './ExtendedVisuals';
+import catalog from './component-catalog.json';
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Icon} from './Icon';
@@ -65,6 +67,7 @@ const Hologram = ({small=false}:{small?:boolean}) => {
 export const SceneVisual = ({scene}:{scene:Scene}) => {
   const f=useCurrentFrame();const {fps}=useVideoConfig();const t=f/fps;const C=useTheme();
   const items=scene.items||[];
+  if(scene.kind in catalog)return <ExtendedVisuals scene={scene}/>;
   if(scene.kind==='avatar'||scene.kind==='definition') return <div style={{position:'relative',height:490}}>
     <Reveal at={.15} style={{position:'absolute',left:scene.kind==='definition'?10:180,top:-10}}><Hologram/></Reveal>
     {scene.kind==='definition'?<div style={{position:'absolute',left:690,top:30,width:415}}>

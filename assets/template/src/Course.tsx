@@ -48,10 +48,10 @@ export const SceneLayer=({scene}:{scene:Scene})=>{
     <Reveal at={.25} style={{position:'absolute',left:112,top:310,width:780}}><div style={{fontSize:25,color:C.gold,letterSpacing:5,marginBottom:35}}>{scene.chapter}</div><div style={{fontSize:92,lineHeight:1.35,fontWeight:C.weight,fontFamily:C.headingFont,whiteSpace:'pre-line',letterSpacing:-2}}>{scene.title.split('\n').map((v,i)=><React.Fragment key={`${v}-${i}`}><span style={{color:i?C.gold:C.text}}>{v}</span>{i<scene.title.split('\n').length-1&&<br/>}</React.Fragment>)}</div><div style={{height:C.id==='whiteboard'?7:4,width:interpolate(f,[.3*fps,1*fps],[0,110],ease),background:C.cyan,marginTop:36}}/><div style={{fontSize:30,color:C.muted,marginTop:30}}>{scene.subtitle}</div></Reveal>
   </AbsoluteFill>;
   return <AbsoluteFill>
-    <div data-content-region={scene.layout} style={{position:'absolute',left:geometry.content.left,top:geometry.content.top,width:geometry.content.width}}>
-      <Reveal at={.15}><div style={{fontSize:25,color:C.gold,letterSpacing:3,marginBottom:20}}>{scene.chapter}</div></Reveal>
-      {scene.kind!=='core'&&<Reveal at={.3}><div style={{fontSize:scene.title.length>17?59:67,lineHeight:1.3,fontWeight:C.weight,fontFamily:C.headingFont,letterSpacing:-1}}>{scene.title}</div><div style={{fontSize:28,color:C.muted,marginTop:18}}>{scene.subtitle}</div></Reveal>}
-      <div style={{position:'relative',marginTop:scene.kind==='core'?30:45}}><SceneVisual scene={scene}/></div>
+    <div data-content-region={scene.layout} style={{position:'absolute',left:geometry.content.left,top:scene.layout==='custom'?geometry.content.top:135,width:geometry.content.width}}>
+      <Reveal at={.15}><div style={{fontSize:22,color:C.gold,letterSpacing:3,marginBottom:12}}>{scene.chapter}</div></Reveal>
+      {scene.kind!=='core'&&<Reveal at={.3}><div style={{fontSize:scene.title.length>17?48:54,lineHeight:1.2,fontWeight:C.weight,fontFamily:C.headingFont,letterSpacing:-1}}>{scene.title}</div><div style={{fontSize:25,color:C.muted,marginTop:10}}>{scene.subtitle}</div></Reveal>}
+      <div style={{position:'relative',marginTop:scene.kind==='core'?20:18}}><SceneVisual scene={scene}/></div>
     </div>
     {scene.layout==='split'&&<Reveal at={.8} style={{position:'absolute',left:1320,top:196,color:C.muted,fontSize:19,letterSpacing:4}}>AI PRESENTER / 数字人</Reveal>}
     {scene.layout==='focus'&&<Reveal at={.8} style={{position:'absolute',left:1500,top:495,width:320,textAlign:'center',color:C.muted,fontSize:22}}>跟随讲解 · 看懂原理</Reveal>}

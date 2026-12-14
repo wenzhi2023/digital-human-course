@@ -1,0 +1,152 @@
+{
+  "bar-chart": {
+    "name": "柱状图",
+    "category": "数据",
+    "maxItems": 6
+  },
+  "line-chart": {
+    "name": "折线趋势",
+    "category": "数据",
+    "maxItems": 8
+  },
+  "donut": {
+    "name": "环形占比",
+    "category": "数据",
+    "maxItems": 5
+  },
+  "number": {
+    "name": "数字强调",
+    "category": "数据",
+    "maxItems": 1
+  },
+  "progress": {
+    "name": "进度条",
+    "category": "数据",
+    "maxItems": 4
+  },
+  "gauge": {
+    "name": "仪表盘",
+    "category": "数据",
+    "maxItems": 1
+  },
+  "battery": {
+    "name": "电量消耗",
+    "category": "数据",
+    "maxItems": 3
+  },
+  "waveform": {
+    "name": "声音波形示意",
+    "category": "原理",
+    "maxItems": 1
+  },
+  "timeline": {
+    "name": "时间轴",
+    "category": "流程",
+    "maxItems": 5
+  },
+  "cycle": {
+    "name": "循环流程",
+    "category": "流程",
+    "maxItems": 5
+  },
+  "funnel": {
+    "name": "漏斗转化",
+    "category": "结构",
+    "maxItems": 5
+  },
+  "pyramid": {
+    "name": "层级金字塔",
+    "category": "结构",
+    "maxItems": 4
+  },
+  "matrix": {
+    "name": "四象限",
+    "category": "关系",
+    "maxItems": 4
+  },
+  "venn": {
+    "name": "交集关系",
+    "category": "关系",
+    "maxItems": 3
+  },
+  "tree": {
+    "name": "树状结构",
+    "category": "结构",
+    "maxItems": 6
+  },
+  "network": {
+    "name": "中心辐射",
+    "category": "关系",
+    "maxItems": 6
+  },
+  "stack": {
+    "name": "分层结构",
+    "category": "结构",
+    "maxItems": 4
+  },
+  "cards-wall": {
+    "name": "素材卡片墙",
+    "category": "展示",
+    "maxItems": 9
+  },
+  "replicate": {
+    "name": "批量复制",
+    "category": "原理",
+    "maxItems": 6
+  },
+  "scan": {
+    "name": "扫描识别示意",
+    "category": "原理",
+    "maxItems": 3
+  },
+  "spotlight": {
+    "name": "聚焦重点",
+    "category": "强调",
+    "maxItems": 4
+  },
+  "balance": {
+    "name": "天平权衡",
+    "category": "对比",
+    "maxItems": 2
+  },
+  "slider": {
+    "name": "区间定位",
+    "category": "对比",
+    "maxItems": 3
+  },
+  "before-after": {
+    "name": "前后变化",
+    "category": "对比",
+    "maxItems": 2
+  },
+  "calendar": {
+    "name": "日历排期",
+    "category": "流程",
+    "maxItems": 7
+  },
+  "roadmap": {
+    "name": "阶段路线",
+    "category": "流程",
+    "maxItems": 5
+  },
+  "quote": {
+    "name": "引用观点",
+    "category": "强调",
+    "maxItems": 1
+  },
+  "equation": {
+    "name": "关系公式",
+    "category": "关系",
+    "maxItems": 3
+  },
+  "ranking": {
+    "name": "排序榜单",
+    "category": "对比",
+    "maxItems": 5
+  },
+  "callout": {
+    "name": "局部标注",
+    "category": "强调",
+    "maxItems": 3
+  }
+}

@@ -123,3 +123,11 @@ WorkBuddy 导入步骤依据[官方说明](https://www.codebuddy.cn/docs/workbud
 ## 每次先选风格，再选布局
 
 每次新视频先明确选择六套风格之一，再选择：人物大画面、动画左人物右、人物左动画右、右下圆窗、左下圆窗、图解＋迷你窗、混合切换、自定义。自定义会展示可照着填写的例子。还可选择全程固定或允许少量切换。[选项与自定义示例](references/layout-selection.md)。三个创建参数 --style、--layout、--switching 均必填。
+
+## 动画组件扩充
+
+现有10种场景加30种新组件，共40种。新增数据图表、流程结构、关系图、天平、电量、素材墙、批量复制、扫描和局部标注等。人物较小时，按口播安排连续视觉展开，避免整段静态卡片。
+
+![新增组件总览](docs/components-overview.jpg)
+
+[完整目录与编排规则](references/components.md)。模板中打开 ComponentGallery 可查看匿名占位预览；示意波形不代表真实音频测量。
