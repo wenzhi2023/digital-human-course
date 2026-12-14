@@ -3,7 +3,7 @@ import {interpolate,useCurrentFrame,useVideoConfig} from 'remotion';
 import {useTheme} from './theme';
 import type {Scene} from './types';
 import catalog from './component-catalog.json';
-import {layoutGeometry} from './layouts';
+import {plotHeight} from './layouts';
 export type ExtendedKind=keyof typeof catalog;
 export const ExtendedVisuals=({scene}:{scene:Scene})=>{
  const C=useTheme(),f=useCurrentFrame(),{fps}=useVideoConfig();
@@ -52,5 +52,5 @@ export const ExtendedVisuals=({scene}:{scene:Scene})=>{
  const phase=Math.floor(f/(fps*2))%n;
  const detail=items[phase]?.detail;
  const motion=flowing?<g aria-label="关系流动指引">{Array.from({length:5},(_,i)=>{const t=((f/(fps*3)+i/5)%1);const x=scene.kind==='cycle'?550+250*Math.cos(t*Math.PI*2):100+t*900;const y=scene.kind==='cycle'?230+165*Math.sin(t*Math.PI*2):scene.kind==='funnel'?30+t*370:scene.kind==='roadmap'?230+110*Math.sin(t*Math.PI*2):245;return <circle key={i} cx={x} cy={y} r={4+i%2*2} fill={C.gold} opacity={.35+.5*Math.sin(t*Math.PI)}/>;})}</g>:null;
- return <svg width="100%" height={Math.min(scene.layout==='custom'?layoutGeometry(scene.layout,scene.geometry).content.height-170:607,layoutGeometry(scene.layout,scene.geometry).content.width*480/1100)} viewBox="0 0 1100 480" role="img" aria-label={catalog[scene.kind as ExtendedKind]?.name}>{content}{motion}{detail&&text(550,465,detail,24,C.muted)}</svg>;
+ return <svg width="100%" height={plotHeight(scene.layout,C.id,scene.geometry)} viewBox="0 0 1100 480" role="img" aria-label={catalog[scene.kind as ExtendedKind]?.name}>{content}{motion}{detail&&text(550,465,detail,24,C.muted)}</svg>;
 };
