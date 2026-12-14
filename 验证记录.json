@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "testedEnvironment": "macOS / Codex execution tools",
   "portability": {
     "cleanNpmInstall": "passed in independent temp project",
@@ -74,5 +74,10 @@
     "businessTop": 175,
     "whiteboardTop": 180,
     "checks": "TypeScript, minimum divider gaps, graphic/subtitle bounds and two rendered frames passed"
+  },
+  "openingChecks": {
+    "mode": "opening shot headings and main figure visible from first frame; later items preserve authored timing",
+    "sample": "business/focus demo frames at 0,0.48,1,3,5 seconds rendered and inspected",
+    "scope": "example-frame checks do not guarantee every user storyboard; per-video opening inspection required"
   }
 }

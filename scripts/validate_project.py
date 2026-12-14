@@ -16,6 +16,11 @@ def validate(root):
     errors.extend(validate_plan(p))
     catalog=json.loads((root/'src/component-catalog.json').read_text(encoding='utf-8'))
     kinds.update(catalog)
+    if scenes:
+        for shot in scenes:
+            if shot['start']<5 and shot['layout']!='hero':
+                if shot['kind'] in {'hook','outro'}:errors.append('开场非全屏布局需要主图组件，不能只有标题')
+                if shot.get('items') and min(item.get('at',0) for item in shot['items'])>0:errors.append('开场主图首项需在0秒可见')
     ids=set();last=0
     for s in scenes:
         if s['id'] in ids:errors.append('分镜 id 重复：'+s['id'])

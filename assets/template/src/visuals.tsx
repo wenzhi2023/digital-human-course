@@ -1,3 +1,4 @@
+import {useOpening} from './opening';
 import {ExtendedVisuals} from './ExtendedVisuals';
 import catalog from './component-catalog.json';
 import React from 'react';
@@ -8,10 +9,10 @@ import {useTheme,panelStyle} from './theme';
 import {layoutGeometry} from './layouts';
 
 export const ease = {extrapolateLeft:'clamp',extrapolateRight:'clamp'} as const;
-export const Reveal: React.FC<{at?:number;children:React.ReactNode;style?:React.CSSProperties}> = ({at=0,children,style}) => {
+export const Reveal: React.FC<{at?:number;immediate?:boolean;children:React.ReactNode;style?:React.CSSProperties}> = ({at=0,immediate=false,children,style}) => {
   const f=useCurrentFrame(); const {fps}=useVideoConfig(); const C=useTheme();
-  const start=at*fps; const progress=interpolate(f,[start,start+C.duration],[0,1],ease);
-  const pop=spring({frame:Math.max(0,f-start),fps,config:{damping:13,stiffness:180}});
+  const opening=useOpening(); const ready=opening&&(immediate||at===0); const start=at*fps; const progress=ready?1:interpolate(f,[start,start+C.duration],[0,1],ease);
+  const pop=ready?1:spring({frame:Math.max(0,f-start),fps,config:{damping:13,stiffness:180}});
   return <div style={{opacity:progress,translate:`0 ${C.motion==='fade'?0:(1-progress)*(C.motion==='bounce'?48:25)}px`,scale:C.motion==='bounce'?.88+.12*pop:1,rotate:C.motion==='paper'?`${(1-progress)*-2}deg`:undefined,clipPath:C.motion==='draw'?`inset(0 ${(1-progress)*100}% 0 0)`:undefined,...style}}>{children}</div>;
 };
 
@@ -69,7 +70,7 @@ export const SceneVisual = ({scene}:{scene:Scene}) => {
   const items=scene.items||[];
   if(scene.kind in catalog)return <ExtendedVisuals scene={scene}/>;
   if(scene.kind==='avatar'||scene.kind==='definition') return <div style={{position:'relative',height:490}}>
-    <Reveal at={.15} style={{position:'absolute',left:scene.kind==='definition'?10:180,top:-10}}><Hologram/></Reveal>
+    <Reveal immediate at={.15} style={{position:'absolute',left:scene.kind==='definition'?10:180,top:-10}}><Hologram/></Reveal>
     {scene.kind==='definition'?<div style={{position:'absolute',left:690,top:30,width:415}}>
       <Reveal at={.4}><div style={{color:C.gold,fontSize:24,letterSpacing:3,marginBottom:30}}>数字化复刻</div></Reveal>
       {items.map((it)=><Reveal key={it.title} at={it.at} style={{display:'flex',alignItems:'center',gap:24,marginBottom:26,padding:'16px 22px',borderBottom:`1px solid ${C.line}`}}><Icon name={it.icon} color={C.cyan} size={42}/><span style={{fontSize:40}}>{it.title}</span><span style={{marginLeft:'auto',color:C.gold,fontSize:30}}>＋</span></Reveal>)}
@@ -87,7 +88,7 @@ export const SceneVisual = ({scene}:{scene:Scene}) => {
   if(scene.kind==='check') return <div style={{paddingTop:15,display:'flex',flexDirection:'column',gap:23}}>{items.map((it)=><Reveal key={it.title} at={it.at}><div style={{display:'flex',alignItems:'center',gap:28,padding:'26px 30px',...panelStyle(C)}}><Icon name={it.icon} color={C.cyan} size={46}/><div style={{fontSize:35,fontWeight:600,minWidth:175}}>{it.title}</div><div style={{fontSize:27,color:C.muted}}>{it.detail}</div><span style={{marginLeft:'auto',color:C.gold,fontSize:34,opacity:t>(it.at||0)+.4?1:0}}>✓</span></div></Reveal>)}</div>;
   if(scene.kind==='core') return <div style={{paddingTop:30}}>
     <Reveal at={0}><div style={{fontSize:59,color:C.muted}}>{scene.title.split('\n')[0]}</div></Reveal>
-    <Reveal at={2.1}><div style={{fontSize:103,fontWeight:700,letterSpacing:-3,marginTop:38}}><span style={{color:C.gold}}>{scene.title.split('\n')[1] || ''}</span></div><div style={{height:5,width:interpolate(f,[2.1*fps,2.8*fps],[0,650],ease),background:C.gold,marginTop:24}}/></Reveal>
+    <Reveal immediate at={2.1}><div style={{fontSize:103,fontWeight:700,letterSpacing:-3,marginTop:38}}><span style={{color:C.gold}}>{scene.title.split('\n')[1] || ''}</span></div><div style={{height:5,width:interpolate(f,[2.1*fps,2.8*fps],[0,650],ease),background:C.gold,marginTop:24}}/></Reveal>
     <Reveal at={2.7}><div style={{fontSize:31,color:C.muted,marginTop:40}}>{scene.subtitle}</div></Reveal>
   </div>;
   return null;

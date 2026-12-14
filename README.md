@@ -131,3 +131,7 @@ WorkBuddy 导入步骤依据[官方说明](https://www.codebuddy.cn/docs/workbud
 ![新增组件总览](docs/components-overview.jpg)
 
 [完整目录与编排规则](references/components.md)。模板中打开 ComponentGallery 可查看匿名占位预览；示意波形不代表真实音频测量。
+
+## 开场前5秒
+
+首帧呈现主体、核心标题与讲解主图，避免长时间等待淡入或只剩小人物和背景。按口播继续展开信息，保留用户选定布局。每条作品检查0、0.5、1、3、5秒画面；不靠堆字、编造内容或无关粒子填满。详见 references/opening.md。

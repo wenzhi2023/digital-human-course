@@ -1,3 +1,4 @@
+import {useOpening} from './opening';
 import React from 'react';
 import {interpolate,useCurrentFrame,useVideoConfig} from 'remotion';
 import {useTheme} from './theme';
@@ -7,14 +8,15 @@ import {plotHeight} from './layouts';
 export type ExtendedKind=keyof typeof catalog;
 export const ExtendedVisuals=({scene}:{scene:Scene})=>{
  const C=useTheme(),f=useCurrentFrame(),{fps}=useVideoConfig();
- const p=interpolate(f,[0,1.2*fps],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const opening=useOpening();
+ const p=opening?1:interpolate(f,[0,1.2*fps],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const items=scene.items||[];const n=Math.max(1,items.length),colors=[C.cyan,C.gold,C.muted];
  const val=(i:number)=>items[i]?.value??0;const max=Math.max(1,...items.map(i=>Math.abs(i.value??0)));
  const label=(i:number)=>items[i]?.title||'';
  const text=(x:number,y:number,t:string,size=32,color=C.text)=><text x={x} y={y} textAnchor="middle" fill={color} fontSize={size} fontFamily={C.font}>{t}</text>;
  const rect=(x:number,y:number,w:number,h:number,fill=C.panel)=><rect x={x} y={y} width={w} height={h} rx={C.radius} fill={fill} stroke={C.line} strokeWidth={C.borderWidth}/>;
  const line=(x:number,y:number,xx:number,yy:number)=><path d={`M${x} ${y}L${x+(xx-x)*p} ${y+(yy-y)*p}`} stroke={C.cyan} strokeWidth="4" fill="none"/>;
- const ip=(i:number)=>interpolate(f,[(items[i]?.at??i*.2)*fps,(items[i]?.at??i*.2)*fps+fps*.6],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const ip=(i:number)=>opening&&i===0?1:interpolate(f,[(items[i]?.at??i*.2)*fps,(items[i]?.at??i*.2)*fps+fps*.6],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const card=(i:number,x:number,y:number,w=210,h=100)=><g opacity={ip(i)}>{rect(x,y,w,h)}{text(x+w/2,y+h/2+10,label(i),30)}</g>;
  let content:React.ReactNode=null;
  switch(scene.kind){

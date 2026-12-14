@@ -1,3 +1,4 @@
+import {OpeningContext} from './opening';
 import React from 'react';
 import {AbsoluteFill,Sequence,interpolate,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
 import {Audio,Video} from '@remotion/media';
@@ -45,12 +46,12 @@ export const SceneLayer=({scene}:{scene:Scene})=>{
   const C=useTheme();const f=useCurrentFrame();const {fps}=useVideoConfig();const geometry=layoutGeometry(scene.layout,scene.geometry);
   if(scene.layout==='hero')return <AbsoluteFill>
     <div style={{position:'absolute',inset:0,background:`linear-gradient(90deg,${C.ink}F5 0%,${C.ink}E8 30%,${C.ink}55 53%,transparent 75%),linear-gradient(0deg,${C.ink}CC,transparent 36%)`}}/>
-    <Reveal at={.25} style={{position:'absolute',left:112,top:310,width:780}}><div style={{fontSize:25,color:C.gold,letterSpacing:5,marginBottom:35}}>{scene.chapter}</div><div style={{fontSize:92,lineHeight:1.35,fontWeight:C.weight,fontFamily:C.headingFont,whiteSpace:'pre-line',letterSpacing:-2}}>{scene.title.split('\n').map((v,i)=><React.Fragment key={`${v}-${i}`}><span style={{color:i?C.gold:C.text}}>{v}</span>{i<scene.title.split('\n').length-1&&<br/>}</React.Fragment>)}</div><div style={{height:C.id==='whiteboard'?7:4,width:interpolate(f,[.3*fps,1*fps],[0,110],ease),background:C.cyan,marginTop:36}}/><div style={{fontSize:30,color:C.muted,marginTop:30}}>{scene.subtitle}</div></Reveal>
+    <Reveal immediate at={.25} style={{position:'absolute',left:112,top:310,width:780}}><div style={{fontSize:25,color:C.gold,letterSpacing:5,marginBottom:35}}>{scene.chapter}</div><div style={{fontSize:92,lineHeight:1.35,fontWeight:C.weight,fontFamily:C.headingFont,whiteSpace:'pre-line',letterSpacing:-2}}>{scene.title.split('\n').map((v,i)=><React.Fragment key={`${v}-${i}`}><span style={{color:i?C.gold:C.text}}>{v}</span>{i<scene.title.split('\n').length-1&&<br/>}</React.Fragment>)}</div><div style={{height:C.id==='whiteboard'?7:4,width:interpolate(f,[.3*fps,1*fps],[0,110],ease),background:C.cyan,marginTop:36}}/><div style={{fontSize:30,color:C.muted,marginTop:30}}>{scene.subtitle}</div></Reveal>
   </AbsoluteFill>;
   return <AbsoluteFill>
     <div data-content-region={scene.layout} style={{position:'absolute',left:geometry.content.left,top:scene.layout==='custom'?geometry.content.top:sectionTop(C.id),width:geometry.content.width}}>
-      <Reveal at={.15}><div style={{fontSize:22,color:C.gold,letterSpacing:3,marginBottom:12}}>{scene.chapter}</div></Reveal>
-      {scene.kind!=='core'&&<Reveal at={.3}><div style={{fontSize:scene.title.length>17?48:54,lineHeight:1.2,fontWeight:C.weight,fontFamily:C.headingFont,letterSpacing:-1}}>{scene.title}</div><div style={{fontSize:25,color:C.muted,marginTop:10}}>{scene.subtitle}</div></Reveal>}
+      <Reveal immediate at={.15}><div style={{fontSize:22,color:C.gold,letterSpacing:3,marginBottom:12}}>{scene.chapter}</div></Reveal>
+      {scene.kind!=='core'&&<Reveal immediate at={.3}><div style={{fontSize:scene.title.length>17?48:54,lineHeight:1.2,fontWeight:C.weight,fontFamily:C.headingFont,letterSpacing:-1}}>{scene.title}</div><div style={{fontSize:25,color:C.muted,marginTop:10}}>{scene.subtitle}</div></Reveal>}
       <div style={{position:'relative',marginTop:scene.kind==='core'?20:18}}><SceneVisual scene={scene}/></div>
     </div>
     {scene.layout==='split'&&<Reveal at={.8} style={{position:'absolute',left:1320,top:196,color:C.muted,fontSize:19,letterSpacing:4}}>AI PRESENTER / 数字人</Reveal>}
@@ -67,7 +68,7 @@ const CourseInner=({config,captions,demo}:{config:Project;captions:Caption[];dem
   return <AbsoluteFill style={{background:C.ink,color:C.text,fontFamily:C.font,overflow:'hidden'}}>
     <Backdrop/><Presenter config={config} sceneIndex={index} demo={demo}/>
     {/* Scenes are a data-driven template; edit project.json rather than individual generated JSX rows. */}
-    {config.scenes.map(s=><Sequence key={s.id} name={`${s.chapter} · ${s.id}`} from={Math.round(s.start*fps)} durationInFrames={Math.round(s.end*fps)-Math.round(s.start*fps)} premountFor={fps}><SceneLayer scene={s}/></Sequence>)}
+    {config.scenes.map(s=><Sequence key={s.id} name={`${s.chapter} · ${s.id}`} from={Math.round(s.start*fps)} durationInFrames={Math.round(s.end*fps)-Math.round(s.start*fps)} premountFor={fps}><OpeningContext.Provider value={s.start<5}><SceneLayer scene={s}/></OpeningContext.Provider></Sequence>)}
     <div style={{position:'absolute',left:106,right:105,top:65,padding:'5px 0',background:`${C.ink}E8`,display:'flex',alignItems:'center',justifyContent:'space-between',fontSize:23,letterSpacing:3}}><div style={{display:'flex',alignItems:'center',gap:16}}><div style={{width:30,height:30,border:`${C.borderWidth}px solid ${C.cyan}`,borderRadius:C.id==='vivid'?15:7,rotate:C.id==='business'?'0deg':'45deg',display:'flex',alignItems:'center',justifyContent:'center'}}><div style={{width:9,height:9,background:C.cyan}}/></div><span>{config.series}</span><span style={{fontSize:15,color:C.muted,letterSpacing:3,marginLeft:12}}>DIGITAL HUMAN</span></div><div style={{color:C.muted,fontSize:19}}><span style={{color:C.gold}}>{String(index+1).padStart(2,'0')}</span> / {String(config.scenes.length).padStart(2,'0')}</div></div>
     <Subtitles captions={captions}/>
     <div style={{position:'absolute',left:108,right:108,bottom:35,height:2,background:C.line}}><div style={{height:'100%',width:`${Math.min(100,f/(config.duration*fps)*100)}%`,background:C.cyan}}/></div>
